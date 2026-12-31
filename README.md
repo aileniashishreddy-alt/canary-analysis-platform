@@ -32,4 +32,4 @@ make report             # reports/results.md + reports/metrics/bad_requests.svg
 ```
 
 ## Status
-Application, manifest generator, harness and analysis were unit-tested/syntax-checked; **the cluster-facing parts (Argo Rollouts, Prometheus queries, AnalysisRun behaviour, the harness's rollout-state detection) have not been run** and may need tuning on first run. No results are included; `reports/results.md` is generated from your runs.
+Implemented and run end to end on a local k3d cluster (Argo Rollouts v1.11.0, Prometheus v2.55.1). Raw trial data is in `reports/experiments/`; the generated analysis is in `reports/results.md`. Some cells have only 3 trials and two cells were extended after the first run (see the report). Results come from a single laptop and synthetic faults.
