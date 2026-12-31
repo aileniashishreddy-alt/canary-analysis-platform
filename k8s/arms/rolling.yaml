@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: canary-app, namespace: rolling, labels: {app: canary-app}}
+spec:
+  replicas: 10
+  minReadySeconds: 5
+  progressDeadlineSeconds: 60
+  selector:
+    matchLabels: {app: canary-app}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 2, maxUnavailable: 0}
+  template:
+    metadata:
+      labels:
+        app: canary-app
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8080"
+    spec:
+      containers:
+        - name: app
+          image: canary-registry.localhost:5000/canary-app:v1
+          ports:
+            - {name: http, containerPort: 8080}
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 2, failureThreshold: 2}
+          livenessProbe: {httpGet: {path: /healthz, port: http}, initialDelaySeconds: 5, periodSeconds: 5}
+          resources: {requests: {cpu: 20m, memory: 24Mi}, limits: {cpu: 100m, memory: 64Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: canary-app, namespace: rolling, labels: {app: canary-app}}
+spec:
+  type: NodePort
+  selector: {app: canary-app}
+  ports:
+    - {name: http, port: 80, targetPort: http, nodePort: 30091}

@@ -1,0 +1,20 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: canary
+servers: 1
+agents: 1
+registries:
+  create:
+    name: canary-registry.localhost     # container: k3d-canary-registry.localhost
+    host: "0.0.0.0"
+    hostPort: "5001"                    # 5001 so it can coexist with other k3d projects
+ports:
+  - {port: "8091:30091", nodeFilters: [loadbalancer]}   # arm: rolling
+  - {port: "8092:30092", nodeFilters: [loadbalancer]}   # arm: canary-blind
+  - {port: "8093:30093", nodeFilters: [loadbalancer]}   # arm: canary-auto
+options:
+  k3s:
+    extraArgs:
+      - {arg: "--disable=traefik", nodeFilters: ["server:*"]}
+      - {arg: "--disable=metrics-server", nodeFilters: ["server:*"]}

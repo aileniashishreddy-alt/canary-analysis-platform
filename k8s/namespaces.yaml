@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Namespace
+metadata: {name: rolling}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: canary-blind}
+---
+apiVersion: v1
+kind: Namespace
+metadata: {name: canary-auto}

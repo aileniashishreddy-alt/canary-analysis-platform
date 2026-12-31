@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" font-family="sans-serif" font-size="11">
+<text x="400.0" y="18" text-anchor="middle" font-size="14">Mean bad requests served during the release (lower is better)</text>
+<rect x="72.2" y="305.0" width="34.5" height="0.0" fill="#d9534f"/>
+<text x="89.5" y="302.0" text-anchor="middle">0</text>
+<rect x="106.8" y="305.0" width="34.5" height="0.0" fill="#f0ad4e"/>
+<text x="124.0" y="302.0" text-anchor="middle">0</text>
+<rect x="141.2" y="304.9" width="34.5" height="0.1" fill="#2e7d32"/>
+<text x="158.5" y="301.9" text-anchor="middle">1</text>
+<text x="124.0" y="321" text-anchor="middle">S0</text>
+<rect x="210.2" y="304.6" width="34.5" height="0.4" fill="#d9534f"/>
+<text x="227.5" y="301.6" text-anchor="middle">3</text>
+<rect x="244.8" y="305.0" width="34.5" height="0.0" fill="#f0ad4e"/>
+<text x="262.0" y="302.0" text-anchor="middle">0</text>
+<rect x="279.2" y="305.0" width="34.5" height="0.0" fill="#2e7d32"/>
+<text x="296.5" y="302.0" text-anchor="middle">0</text>
+<text x="262.0" y="321" text-anchor="middle">S1</text>
+<rect x="348.2" y="281.9" width="34.5" height="23.1" fill="#d9534f"/>
+<text x="365.5" y="278.9" text-anchor="middle">158</text>
+<rect x="382.8" y="259.8" width="34.5" height="45.2" fill="#f0ad4e"/>
+<text x="400.0" y="256.8" text-anchor="middle">309</text>
+<rect x="417.2" y="302.7" width="34.5" height="2.3" fill="#2e7d32"/>
+<text x="434.5" y="299.7" text-anchor="middle">16</text>
+<text x="400.0" y="321" text-anchor="middle">S2</text>
+<rect x="486.2" y="299.3" width="34.5" height="5.7" fill="#d9534f"/>
+<text x="503.5" y="296.3" text-anchor="middle">39</text>
+<rect x="520.8" y="295.0" width="34.5" height="10.0" fill="#f0ad4e"/>
+<text x="538.0" y="292.0" text-anchor="middle">68</text>
+<rect x="555.2" y="304.1" width="34.5" height="0.9" fill="#2e7d32"/>
+<text x="572.5" y="301.1" text-anchor="middle">6</text>
+<text x="538.0" y="321" text-anchor="middle">S3</text>
+<rect x="624.2" y="192.7" width="34.5" height="112.3" fill="#d9534f"/>
+<text x="641.5" y="189.7" text-anchor="middle">769</text>
+<rect x="658.8" y="87.6" width="34.5" height="217.4" fill="#f0ad4e"/>
+<text x="676.0" y="84.6" text-anchor="middle">1489</text>
+<rect x="693.2" y="294.2" width="34.5" height="10.8" fill="#2e7d32"/>
+<text x="710.5" y="291.2" text-anchor="middle">74</text>
+<text x="676.0" y="321" text-anchor="middle">S4</text>
+<rect x="470" y="28" width="10" height="10" fill="#d9534f"/><text x="485" y="37">rolling</text>
+<rect x="575" y="28" width="10" height="10" fill="#f0ad4e"/><text x="590" y="37">canary-blind</text>
+<rect x="680" y="28" width="10" height="10" fill="#2e7d32"/><text x="695" y="37">canary-auto</text>
+</svg>
